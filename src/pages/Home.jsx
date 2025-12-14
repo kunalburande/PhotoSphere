@@ -12,7 +12,7 @@ const Home = () => {
         <div className="absolute inset-0">
           <img
             className="w-full h-full object-cover opacity-50"
-            src="/assets/images/hero-bg.jpg"
+            src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=1200&h=800&fit=crop"
             alt="Photography background"
           />
         </div>
@@ -101,6 +101,54 @@ const Home = () => {
                       </p>
                     </div>
                   </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Testimonials Section */}
+      <div className="bg-gray-50 py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="lg:text-center">
+            <h2 className="text-base text-primary-600 font-semibold tracking-wide uppercase">Testimonials</h2>
+            <p className="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+              What our photographers say
+            </p>
+          </div>
+
+          <div className="mt-10">
+            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                {
+                  name: 'Sarah Johnson',
+                  role: 'Wedding Photographer',
+                  content: 'PhotoPortfolio Pro has transformed my business. My online presence has never been stronger.',
+                  avatar: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150&h=150&fit=crop&crop=face',
+                },
+                {
+                  name: 'Mike Chen',
+                  role: 'Portrait Photographer',
+                  content: 'The booking system saves me hours each week. Clients love the ease of scheduling.',
+                  avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face',
+                },
+                {
+                  name: 'Emma Davis',
+                  role: 'Nature Photographer',
+                  content: 'Selling my prints online has become so simple. The platform handles everything.',
+                  avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face',
+                },
+              ].map((testimonial) => (
+                <div key={testimonial.name} className="bg-white p-6 rounded-lg shadow-md">
+                  <div className="flex items-center">
+                    <img className="h-12 w-12 rounded-full" src={testimonial.avatar} alt={testimonial.name} />
+                    <div className="ml-4">
+                      <h4 className="text-lg font-medium text-gray-900">{testimonial.name}</h4>
+                      <p className="text-sm text-gray-500">{testimonial.role}</p>
+                    </div>
+                  </div>
+                  <p className="mt-4 text-gray-600">"{testimonial.content}"</p>
                 </div>
               ))}
             </div>
