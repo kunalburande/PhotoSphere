@@ -1,105 +1,214 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { useAuth } from '../../context/AuthContext';
+import { useAuth } from '../../hooks/useAuth';
+import { useCart } from '../../hooks/useCart';
 
 const Navbar = () => {
   const { user, isAuthenticated, logout, loading } = useAuth();
+  const { cartCount } = useCart();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  // Don't render until auth state is determined
   if (loading) {
     return (
-      <nav className="bg-white shadow-lg">
+      <nav className="bg-paper shadow-md sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between h-16">
-            <div className="flex-shrink-0 flex items-center">
-              <span className="text-xl font-bold text-gray-900">PhotoPortfolio Pro</span>
-            </div>
+          <div className="flex justify-between items-center h-16">
+            <span className="text-2xl font-bold text-gold">PhotoPortfolio</span>
           </div>
         </div>
       </nav>
     );
   }
 
+  const navLinks = [
+    { to: '/', label: 'Home' },
+    { to: '/portfolio', label: 'Portfolio' },
+    { to: '/shop', label: 'Shop' },
+    { to: '/services', label: 'Services' },
+    { to: '/about', label: 'About' },
+  ];
+
   return (
-    <nav className="bg-white shadow-lg">
+    <nav className="bg-paper shadow-md sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between h-16">
-          <div className="flex">
-            <div className="flex-shrink-0 flex items-center">
-              <Link to="/" className="text-xl font-bold text-gray-900">
-                PhotoPortfolio Pro
-              </Link>
+        <div className="flex justify-between items-center h-16">
+          {/* Logo */}
+          <Link to="/" className="flex-shrink-0">
+            <div className="flex items-center space-x-2">
+              <div className="w-8 h-8 bg-gold rounded-lg flex items-center justify-center">
+                <span className="text-ink font-bold text-sm">📷</span>
+              </div>
+              <span className="text-xl font-bold text-ink">PhotoPortfolio</span>
             </div>
-            <div className="hidden sm:ml-6 sm:flex sm:space-x-8">
-              <NavLink 
-                to="/portfolio" 
-                className={({ isActive }) => 
-                  `border-primary-500 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium ${
-                    isActive ? 'text-gray-900' : 'text-gray-500 hover:text-gray-700'
+          </Link>
+
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex items-center space-x-8">
+            {navLinks.map((link) => (
+              <NavLink
+                key={link.to}
+                to={link.to}
+                className={({ isActive }) =>
+                  `text-sm font-medium transition ${
+                    isActive
+                      ? 'text-gold border-b-2 border-gold'
+                      : 'text-muted hover:text-ink'
                   }`
                 }
               >
-                Portfolio
+                {link.label}
               </NavLink>
-              <NavLink 
-                to="/shop" 
-                className={({ isActive }) => 
-                  `border-primary-500 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium ${
-                    isActive ? 'text-gray-900' : 'text-gray-500 hover:text-gray-700'
-                  }`
-                }
-              >
-                Shop
-              </NavLink>
-              <NavLink 
-                to="/services" 
-                className={({ isActive }) => 
-                  `border-primary-500 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium ${
-                    isActive ? 'text-gray-900' : 'text-gray-500 hover:text-gray-700'
-                  }`
-                }
-              >
-                Services
-              </NavLink>
-            </div>
+            ))}
           </div>
-          <div className="hidden sm:ml-6 sm:flex sm:items-center">
+
+          {/* Right Section */}
+          <div className="flex items-center space-x-4">
+            {/* Cart */}
+            <Link
+              to="/checkout"
+              className="relative p-2 text-muted hover:text-gold transition"
+            >
+              <svg
+                className="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
+                />
+              </svg>
+              {cartCount > 0 && (
+                <span className="absolute top-0 right-0 bg-red-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
+                  {cartCount}
+                </span>
+              )}
+            </Link>
+
+            {/* Auth Buttons */}
             {isAuthenticated ? (
-              <div className="flex items-center space-x-4">
-                <Link 
-                  to="/dashboard" 
-                  className="text-gray-500 hover:text-gray-700 px-3 py-2 rounded-md text-sm font-medium"
+              <div className="hidden sm:flex items-center space-x-4">
+                <span className="text-sm text-muted">
+                  Welcome, <span className="font-semibold">{user?.name?.split(' ')[0]}</span>
+                </span>
+                <Link
+                  to="/dashboard"
+                  className="px-4 py-2 text-sm font-medium text-muted hover:text-ink transition"
                 >
                   Dashboard
                 </Link>
                 <button
                   onClick={logout}
-                  className="text-gray-500 hover:text-gray-700 px-3 py-2 rounded-md text-sm font-medium"
+                  className="px-4 py-2 bg-coral text-white rounded-lg text-sm font-medium hover:bg-red-600 transition"
                 >
                   Logout
                 </button>
               </div>
             ) : (
-              <div className="flex space-x-4">
-                <Link 
-                  to="/login" 
-                  className="text-gray-500 hover:text-gray-700 px-3 py-2 rounded-md text-sm font-medium"
+              <div className="hidden sm:flex items-center space-x-2">
+                <Link
+                  to="/login"
+                  className="px-4 py-2 text-sm font-medium text-gold hover:text-gold/90 transition"
                 >
-                  Login
+                  Sign in
                 </Link>
-                <Link 
-                  to="/register" 
-                  className="bg-primary-500 hover:bg-primary-600 text-white px-4 py-2 rounded-md text-sm font-medium"
+                <Link
+                  to="/register"
+                  className="px-4 py-2 bg-ink text-paper rounded-lg text-sm font-medium hover:bg-charcoal transition"
                 >
-                  Register
+                  Sign up
+                </Link>
+              </div>
+            )}
+
+            {/* Mobile Menu Button */}
+            <button
+              className="md:hidden inline-flex items-center justify-center p-2 rounded-md text-gray-700 hover:bg-gray-100"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            >
+              <svg
+                className="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d={isMobileMenuOpen ? 'M6 18L18 6M6 6l12 12' : 'M4 6h16M4 12h16M4 18h16'}
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Navigation */}
+        {isMobileMenuOpen && (
+          <div className="md:hidden border-t border-gray-200 py-4 space-y-2">
+            {navLinks.map((link) => (
+              <NavLink
+                key={link.to}
+                to={link.to}
+                className={({ isActive }) =>
+                  `block px-4 py-2 rounded-lg text-sm font-medium transition ${
+                    isActive
+                      ? 'bg-indigo-50 text-indigo-600'
+                      : 'text-gray-700 hover:bg-gray-50'
+                  }`
+                }
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                {link.label}
+              </NavLink>
+            ))}
+
+            {isAuthenticated ? (
+              <div className="border-t border-gray-200 pt-4 space-y-2">
+                <Link
+                  to="/dashboard"
+                  className="block px-4 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  Dashboard
+                </Link>
+                <button
+                  onClick={() => {
+                    logout();
+                    setIsMobileMenuOpen(false);
+                  }}
+                  className="w-full px-4 py-2 bg-red-500 text-white rounded-lg text-sm font-medium hover:bg-red-600"
+                >
+                  Logout
+                </button>
+              </div>
+            ) : (
+              <div className="border-t border-gray-200 pt-4 space-y-2">
+                <Link
+                  to="/login"
+                  className="block px-4 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  Sign in
+                </Link>
+                <Link
+                  to="/register"
+                  className="block px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  Sign up
                 </Link>
               </div>
             )}
           </div>
-        </div>
+        )}
       </div>
     </nav>
   );
 };
 
 export default Navbar;
+ 

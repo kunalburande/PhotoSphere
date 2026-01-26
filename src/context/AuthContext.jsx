@@ -1,6 +1,5 @@
 import React, { createContext, useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import jwtDecode from 'jwt-decode';
 import api from '../utils/api';
 
 export const AuthContext = createContext();
@@ -18,33 +17,17 @@ export const AuthProvider = ({ children }) => {
     navigate('/');
   }, [navigate]);
 
+  // Check authentication on mount
   useEffect(() => {
     const checkAuth = async () => {
       const token = localStorage.getItem('token');
       if (token) {
         try {
-          const decoded = jwtDecode(token);
-          if (decoded.exp * 1000 < Date.now()) {
-            // Token expired, clear it
-            localStorage.removeItem('token');
-            setUser(null);
-            setIsAuthenticated(false);
-          } else {
-            try {
-              const res = await api.get('/auth/me');
-              setUser(res.data);
-              setIsAuthenticated(true);
-            } catch (apiErr) {
-              // API call failed (likely no backend), just clear auth state
-              console.warn('Auth check failed:', apiErr.message);
-              localStorage.removeItem('token');
-              setUser(null);
-              setIsAuthenticated(false);
-            }
-          }
+          const res = await api.get('/auth/me');
+          setUser(res.data.user);
+          setIsAuthenticated(true);
         } catch (err) {
-          // Invalid token, clear it
-          console.warn('Token decode failed:', err.message);
+          // Token invalid or API unreachable, clear auth
           localStorage.removeItem('token');
           setUser(null);
           setIsAuthenticated(false);
@@ -56,6 +39,19 @@ export const AuthProvider = ({ children }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const register = async (name, email, password, role = 'client') => {
+    try {
+      const res = await api.post('/auth/register', { name, email, password, role });
+      localStorage.setItem('token', res.data.token);
+      setUser(res.data.user);
+      setIsAuthenticated(true);
+      return { success: true };
+    } catch (err) {
+      const message = err.response?.data?.message || err.response?.data?.errors?.[0]?.msg || 'Registration failed';
+      return { success: false, message };
+    }
+  };
+
   const login = async (email, password) => {
     try {
       const res = await api.post('/auth/login', { email, password });
@@ -64,7 +60,19 @@ export const AuthProvider = ({ children }) => {
       setIsAuthenticated(true);
       return { success: true };
     } catch (err) {
-      return { success: false, message: err.response?.data?.message || 'Login failed' };
+      const message = err.response?.data?.message || 'Login failed';
+      return { success: false, message };
+    }
+  };
+
+  const updateProfile = async (profileData) => {
+    try {
+      const res = await api.put('/auth/profile', profileData);
+      setUser(res.data.user);
+      return { success: true, user: res.data.user };
+    } catch (err) {
+      const message = err.response?.data?.message || 'Profile update failed';
+      return { success: false, message };
     }
   };
 
@@ -77,8 +85,10 @@ export const AuthProvider = ({ children }) => {
       user, 
       isAuthenticated, 
       loading, 
+      register,
       login, 
       logout,
+      updateProfile,
       updateUser
     }}>
       {children}

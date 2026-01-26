@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
 import { BookingProvider } from './context/BookingContext';
+import ErrorBoundary from './components/common/ErrorBoundary';
 import Navbar from './components/common/Navbar';
 import Footer from './components/common/Footer';
 import Home from './pages/Home';
@@ -24,61 +25,63 @@ import './App.css';
 
 function App() {
   return (
-    <Router>
-      <AuthProvider>
-        <CartProvider>
-          <BookingProvider>
-            <div className="flex flex-col min-h-screen">
-              <Navbar />
-              <main className="flex-grow">
-                <Routes>
-                  <Route path="/" element={<Home />} />
-                  <Route path="/portfolio" element={<Portfolio />} />
-                  <Route path="/shop" element={<Shop />} />
-                  <Route path="/services" element={<Services />} />
-                  <Route path="/about" element={<About />} />
-                  <Route path="/contact" element={<Contact />} />
-                  <Route path="/login" element={<LoginForm />} />
-                  <Route path="/register" element={<RegisterForm />} />
-                  <Route path="/checkout" element={<Checkout />} />
-                  
-                  <Route path="/dashboard" element={
-                    <ProtectedRoute>
-                      <Dashboard />
-                    </ProtectedRoute>
-                  } />
-                  
-                  <Route path="/admin/upload-image" element={
-                    <ProtectedRoute requiredRole="photographer">
-                      <UploadImage />
-                    </ProtectedRoute>
-                  } />
-                  
-                  <Route path="/admin/manage-orders" element={
-                    <ProtectedRoute requiredRole="photographer">
-                      <ManageOrders />
-                    </ProtectedRoute>
-                  } />
-                  
-                  <Route path="/admin/manage-products" element={
-                    <ProtectedRoute requiredRole="photographer">
-                      <ManageProducts />
-                    </ProtectedRoute>
-                  } />
-                  
-                  <Route path="/admin/manage-bookings" element={
-                    <ProtectedRoute requiredRole="photographer">
-                      <ManageBookings />
-                    </ProtectedRoute>
-                  } />
-                </Routes>
-              </main>
-              <Footer />
-            </div>
-          </BookingProvider>
-        </CartProvider>
-      </AuthProvider>
-    </Router>
+    <ErrorBoundary>
+      <Router>
+        <AuthProvider>
+          <CartProvider>
+            <BookingProvider>
+              <div className="flex flex-col min-h-screen">
+                <Navbar />
+                <main className="flex-grow">
+                  <Routes>
+                    <Route path="/" element={<Home />} />
+                    <Route path="/portfolio" element={<Portfolio />} />
+                    <Route path="/shop" element={<Shop />} />
+                    <Route path="/services" element={<Services />} />
+                    <Route path="/about" element={<About />} />
+                    <Route path="/contact" element={<Contact />} />
+                    <Route path="/login" element={<LoginForm />} />
+                    <Route path="/register" element={<RegisterForm />} />
+                    <Route path="/checkout" element={<Checkout />} />
+                    
+                    <Route path="/dashboard" element={
+                      <ProtectedRoute>
+                        <Dashboard />
+                      </ProtectedRoute>
+                    } />
+                    
+                    <Route path="/admin/upload-image" element={
+                      <ProtectedRoute requiredRole="photographer">
+                        <UploadImage />
+                      </ProtectedRoute>
+                    } />
+                    
+                    <Route path="/admin/manage-orders" element={
+                      <ProtectedRoute requiredRole="photographer">
+                        <ManageOrders />
+                      </ProtectedRoute>
+                    } />
+                    
+                    <Route path="/admin/manage-products" element={
+                      <ProtectedRoute requiredRole="photographer">
+                        <ManageProducts />
+                      </ProtectedRoute>
+                    } />
+                    
+                    <Route path="/admin/manage-bookings" element={
+                      <ProtectedRoute requiredRole="photographer">
+                        <ManageBookings />
+                      </ProtectedRoute>
+                    } />
+                  </Routes>
+                </main>
+                <Footer />
+              </div>
+            </BookingProvider>
+          </CartProvider>
+        </AuthProvider>
+      </Router>
+    </ErrorBoundary>
   );
 }
 

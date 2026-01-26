@@ -9,35 +9,23 @@ export default {
   ],
   theme: {
     extend: {
+      // Photography-friendly palette
       colors: {
-        primary: {
-          50: '#f0f9ff',
-          100: '#e0f2fe',
-          200: '#bae6fd',
-          300: '#7dd3fc',
-          400: '#38bdf8',
-          500: '#0ea5e9',
-          600: '#0284c7',
-          700: '#0369a1',
-          800: '#075985',
-          900: '#0c4a6e',
+        ink: '#0b0d10',        // primary deep color for headings and dark UI
+        charcoal: '#111827',   // dark gray for surfaces
+        paper: '#f8f6f4',      // warm off-white background
+        gold: {
+          DEFAULT: '#FFD166',
+          600: '#f4bf5b',
+          700: '#f0b03d'
         },
-        secondary: {
-          50: '#fff7ed',
-          100: '#ffedd5',
-          200: '#fed7aa',
-          300: '#fdba74',
-          400: '#fb923c',
-          500: '#f97316',
-          600: '#ea580c',
-          700: '#c2410c',
-          800: '#9a3412',
-          900: '#7c2d12',
-        },
+        coral: '#ef476f',      // accent
+        muted: '#6b7280'       // subdued text
       },
       fontFamily: {
         sans: ['Inter', 'sans-serif'],
         serif: ['Merriweather', 'serif'],
+        heading: ['"Playfair Display"', 'serif'],
       },
       spacing: {
         '128': '32rem',
