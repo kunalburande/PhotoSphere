@@ -35,22 +35,22 @@ A professional Node.js/Express backend for a photography portfolio and booking p
 ### 1. Clone and Install Dependencies
 
 ```bash
-cd backend
-npm install
+# Backend
+
+The backend is a Node.js + Express API that connects to MongoDB. Configure the `.env` file before running.
+
+Example `.env`:
 ```
-
-### 2. Configure Environment Variables
-
-Copy `.env.example` to `.env` and update with your values:
-
-```bash
-cp .env.example .env
+MONGODB_URI=mongodb://localhost:27017/photosphere
+JWT_SECRET=your_secret_key
+PORT=5000
+CLIENT_URL=http://localhost:5173
 ```
 
 Then edit `.env`:
 
 ```env
-MONGODB_URI=mongodb://localhost:27017/photoportfolio
+MONGODB_URI=mongodb://localhost:27017/photosphere
 JWT_SECRET=your_secure_secret_key
 PORT=5000
 CLIENT_URL=http://localhost:5173
@@ -58,8 +58,9 @@ NODE_ENV=development
 ```
 
 **MongoDB Options:**
-- **Local**: `mongodb://localhost:27017/photoportfolio`
-- **Atlas Cloud**: `mongodb+srv://username:password@cluster.mongodb.net/photoportfolio?retryWrites=true&w=majority`
+**MongoDB Options:**
+- **Local**: `mongodb://localhost:27017/photosphere`
+- **Atlas Cloud**: `mongodb+srv://username:password@cluster.mongodb.net/photosphere?retryWrites=true&w=majority`
 
 ### 3. Seed Sample Data (Optional)
 

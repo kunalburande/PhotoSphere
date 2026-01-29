@@ -24,7 +24,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 // Connect to MongoDB
-mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/photoportfolio', {
+mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/photosphere', {
   useNewUrlParser: true,
   useUnifiedTopology: true,
 })

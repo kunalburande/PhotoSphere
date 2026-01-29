@@ -124,7 +124,7 @@ const Home = () => {
                 {
                   name: 'Sarah Johnson',
                   role: 'Wedding Photographer',
-                  content: 'PhotoPortfolio Pro has transformed my business. My online presence has never been stronger.',
+                  content: 'PhotoSphere has transformed my business. My online presence has never been stronger.',
                   avatar: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150&h=150&fit=crop&crop=face',
                 },
                 {

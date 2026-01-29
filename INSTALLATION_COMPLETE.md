@@ -63,7 +63,7 @@
 14. Edit `backend/.env` and update MONGODB_URI:
 
 ```env
-MONGODB_URI=mongodb+srv://photouser:your_password@cluster.mongodb.net/photoportfolio?retryWrites=true&w=majority
+MONGODB_URI=mongodb+srv://photouser:your_password@cluster.mongodb.net/photosphere?retryWrites=true&w=majority
 ```
 
 **Option B: Local MongoDB**
@@ -73,7 +73,7 @@ MONGODB_URI=mongodb+srv://photouser:your_password@cluster.mongodb.net/photoportf
 3. Run `mongod` in a terminal
 4. Keep `backend/.env` as is:
    ```env
-   MONGODB_URI=mongodb://localhost:27017/photoportfolio
+   MONGODB_URI=mongodb://localhost:27017/photosphere
    ```
 
 ---

@@ -3,13 +3,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Custom styles */
-body {
-  font-family: 'Inter', sans-serif;
-  background-color: var(--color-paper);
-  color: var(--color-charcoal);
-}
-
+/* Theme variables */
 :root {
   --color-ink: #0b0d10;
   --color-charcoal: #111827;
@@ -17,6 +11,24 @@ body {
   --color-gold: #FFD166;
   --color-coral: #ef476f;
   --color-muted: #6b7280;
+}
+
+/* Dark theme variables (apply by adding `dark` to <html>) */
+.dark {
+  --color-ink: #e6eef6;
+  --color-charcoal: #d1d6dc;
+  --color-paper: #0b0d10;
+  --color-gold: #FFD166;
+  --color-coral: #ff7aa0;
+  --color-muted: #9aa3b2;
+}
+
+/* Custom styles */
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--color-paper);
+  color: var(--color-charcoal);
+  transition: background-color 200ms ease, color 200ms ease;
 }
 
 /* Heading styles */
@@ -31,6 +43,7 @@ h1,h2,h3,h4,h5 {
   color: var(--color-paper);
   padding: .5rem 1rem;
   border-radius: .5rem;
+  box-shadow: 0 2px 10px rgba(11,13,16,0.06);
 }
 
 /* Animation for loading spinner */
@@ -54,16 +67,16 @@ h1,h2,h3,h4,h5 {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: rgba(0,0,0,0.03);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #888;
+  background: rgba(0,0,0,0.18);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #555;
+  background: rgba(0,0,0,0.28);
 }
 
 /* Line clamp utility */

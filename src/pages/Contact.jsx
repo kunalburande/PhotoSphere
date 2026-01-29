@@ -123,9 +123,9 @@ const Contact = () => {
         <div className="mt-12">
           <h2 className="text-xl font-bold mb-4">Other Ways to Reach Us</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="bg-gray-50 p-4 rounded-lg">
+            <div className="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg">
               <h3 className="font-medium mb-2">Email</h3>
-              <p className="text-gray-600">contact@photoportfolio.com</p>
+              <p className="text-gray-600 dark:text-gray-300">contact@photosphere.com</p>
             </div>
             <div className="bg-gray-50 p-4 rounded-lg">
               <h3 className="font-medium mb-2">Phone</h3>

@@ -179,7 +179,7 @@ exit
 Your backend `.env` should already have:
 
 ```env
-MONGODB_URI=mongodb://localhost:27017/photoportfolio
+MONGODB_URI=mongodb://localhost:27017/photosphere
 JWT_SECRET=dev_secret_change_me_in_production_min_32_chars_needed
 PORT=5000
 CLIENT_URL=http://localhost:5173
@@ -191,7 +191,7 @@ NODE_ENV=development
 ### No Changes Needed
 
 - `mongodb://localhost:27017` = Default local MongoDB
-- `photoportfolio` = Your database name (will be created automatically)
+- `photosphere` = Your database name (will be created automatically)
 - Everything is already configured correctly
 
 ---
@@ -224,7 +224,7 @@ cd C:\Users\krbur\OneDrive\Desktop\learn\backend
 npm run dev
 
 # You should see:
-# MongoDB connected: mongodb://localhost:27017/photoportfolio
+# MongoDB connected: mongodb://localhost:27017/photosphere
 # Server running on http://localhost:5000
 ```
 
@@ -296,7 +296,7 @@ Once connected with `mongosh`, useful commands:
 show dbs
 
 // Switch to database
-use photoportfolio
+use photosphere
 
 // List all collections
 show collections
@@ -402,7 +402,7 @@ taskkill /PID [PID_NUMBER] /F
 
 3. Verify .env has correct URI:
    ```
-   MONGODB_URI=mongodb://localhost:27017/photoportfolio
+   MONGODB_URI=mongodb://localhost:27017/photosphere
    ```
 
 ### Problem: "mongosh command not found"
@@ -438,7 +438,7 @@ npm run dev
 [nodemon] to restart at any time, type `rs`
 [nodemon] watching path(s): *.*
 [nodemon] watching extensions: js,json
-MongoDB connected: mongodb://localhost:27017/photoportfolio
+MongoDB connected: mongodb://localhost:27017/photosphere
 Server running on http://localhost:5000
 ```
 
@@ -479,7 +479,7 @@ After following all steps, verify:
 - [ ] `mongod --version` works in PowerShell
 - [ ] `mongosh --version` works in PowerShell
 - [ ] `mongosh` connects successfully
-- [ ] Backend `.env` has `MONGODB_URI=mongodb://localhost:27017/photoportfolio`
+- [ ] Backend `.env` has `MONGODB_URI=mongodb://localhost:27017/photosphere`
 - [ ] `npm run seed` completes successfully
 - [ ] Backend starts with "MongoDB connected" message
 - [ ] Frontend starts on http://localhost:5173
@@ -505,7 +505,7 @@ After following all steps, verify:
    └─ Access: Windows Start Menu
 
 ✅ Connection Ready
-   └─ URI: mongodb://localhost:27017/photoportfolio
+   └─ URI: mongodb://localhost:27017/photosphere
    └─ Database: Auto-created on first connection
 ```
 
@@ -591,7 +591,7 @@ Local MongoDB Setup Complete ✅
 
 Installed: MongoDB Community Server 7.0+
 Running: Windows Service (auto-start on boot)
-Database: photoportfolio (auto-created)
+Database: photosphere (auto-created)
 Connection: mongodb://localhost:27017
 Authentication: None (development mode)
 

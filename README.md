@@ -1,6 +1,6 @@
-# Photo Portfolio & Booking Platform
+# PhotoSphere — Photo Portfolio & Booking Platform
 
-A comprehensive full-stack photography platform with portfolio showcase, e-commerce marketplace, and booking system built with React, Node.js, Express, and MongoDB.
+A comprehensive full-stack photography platform with portfolio showcase, e-commerce marketplace, and booking system built with React, Node.js, Express, and MongoDB. Branded as PhotoSphere.
 
 ## 🌟 Features
 
@@ -87,7 +87,7 @@ npm install
 
 Create `.env`:
 ```env
-MONGODB_URI=mongodb://localhost:27017/photoportfolio
+MONGODB_URI=mongodb://localhost:27017/photosphere
 JWT_SECRET=your_secret_key
 PORT=5000
 CLIENT_URL=http://localhost:5173

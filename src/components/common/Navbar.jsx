@@ -2,18 +2,20 @@ import React, { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import { useCart } from '../../hooks/useCart';
+import useTheme from '../../hooks/useTheme';
 
 const Navbar = () => {
   const { user, isAuthenticated, logout, loading } = useAuth();
   const { cartCount } = useCart();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { theme, toggle } = useTheme();
 
   if (loading) {
     return (
       <nav className="bg-paper shadow-md sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
-            <span className="text-2xl font-bold text-gold">PhotoPortfolio</span>
+            <span className="text-2xl font-bold text-gold">PhotoSphere</span>
           </div>
         </div>
       </nav>
@@ -38,7 +40,7 @@ const Navbar = () => {
               <div className="w-8 h-8 bg-gold rounded-lg flex items-center justify-center">
                 <span className="text-ink font-bold text-sm">📷</span>
               </div>
-              <span className="text-xl font-bold text-ink">PhotoPortfolio</span>
+              <span className="text-xl font-bold text-ink">PhotoSphere</span>
             </div>
           </Link>
 
@@ -63,6 +65,22 @@ const Navbar = () => {
 
           {/* Right Section */}
           <div className="flex items-center space-x-4">
+            {/* Theme toggle */}
+            <button
+              onClick={toggle}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              className="p-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 transition"
+            >
+              {theme === 'dark' ? (
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                  <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zM4.22 4.22a1 1 0 011.42 0L6.64 5.22a1 1 0 11-1.42 1.42L4.22 5.64a1 1 0 010-1.42zM2 10a1 1 0 011-1h1a1 1 0 110 2H3a1 1 0 01-1-1zm8 6a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM15.78 4.22a1 1 0 010 1.42l-1 1.0a1 1 0 11-1.42-1.42l1-1a1 1 0 011.42 0zM17 9a1 1 0 011 1v0a1 1 0 11-2 0v0a1 1 0 011-1z" />
+                </svg>
+              ) : (
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                  <path d="M17.293 13.293A8 8 0 116.707 2.707a7 7 0 0010.586 10.586z" />
+                </svg>
+              )}
+            </button>
             {/* Cart */}
             <Link
               to="/checkout"

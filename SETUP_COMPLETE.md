@@ -55,7 +55,7 @@
 
 6. **Update .env**
    ```
-   MONGODB_URI=mongodb+srv://photouser:your_password@cluster.mongodb.net/photoportfolio?retryWrites=true&w=majority
+   MONGODB_URI=mongodb+srv://photouser:your_password@cluster.mongodb.net/photosphere?retryWrites=true&w=majority
    ```
 
 ---
@@ -80,7 +80,7 @@
 
 3. **Keep Default .env**
    ```
-   MONGODB_URI=mongodb://localhost:27017/photoportfolio
+   MONGODB_URI=mongodb://localhost:27017/photosphere
    ```
 
 ---
@@ -114,7 +114,7 @@
 
 ### Backend .env Created
 ```
-MONGODB_URI=mongodb://localhost:27017/photoportfolio
+MONGODB_URI=mongodb://localhost:27017/photosphere
 JWT_SECRET=dev_secret_change_me_in_production_min_32_chars_needed
 PORT=5000
 CLIENT_URL=http://localhost:5173

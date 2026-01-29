@@ -36,7 +36,7 @@ NODE_ENV=production
 PORT=5000
 
 # Database
-MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/photoportfolio?retryWrites=true&w=majority
+MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/photosphere?retryWrites=true&w=majority
 
 # JWT
 JWT_SECRET=your-very-long-random-secret-key-minimum-32-characters-here
@@ -589,7 +589,7 @@ Use services like:
 
 **Manual Backup:**
 ```bash
-mongodump --uri "mongodb+srv://user:pass@cluster.mongodb.net/photoportfolio" \
+mongodump --uri "mongodb+srv://user:pass@cluster.mongodb.net/photosphere" \
           --out ./backups/$(date +%Y%m%d)
 ```
 

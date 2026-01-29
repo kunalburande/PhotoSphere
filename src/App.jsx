@@ -22,8 +22,10 @@ import ManageOrders from './pages/admin/ManageOrders';
 import ManageProducts from './pages/admin/ManageProducts';
 import ManageBookings from './pages/admin/ManageBookings';
 import './App.css';
+import useTheme from './hooks/useTheme';
 
 function App() {
+  useTheme();
   return (
     <ErrorBoundary>
       <Router>

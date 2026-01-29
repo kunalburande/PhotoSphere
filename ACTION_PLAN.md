@@ -121,7 +121,8 @@ Result: Your app is running locally! ✅
 
 **Change:**
 ```
-MONGODB_URI=mongodb+srv://photouser:PASTE_YOUR_PASSWORD@cluster.mongodb.net/photoportfolio?retryWrites=true&w=majority
+MONGODB_URI=mongodb+srv://photouser:PASTE_YOUR_PASSWORD@cluster.mongodb.net/photosphere?retryWrites=true&w=majority
+```
 ```
 
 Replace:
@@ -163,7 +164,7 @@ npm run dev
 **You should see:**
 ```
 Server running on http://localhost:5000
-MongoDB connected to photoportfolio
+MongoDB connected to photosphere
 Listening on port 5000
 ```
 

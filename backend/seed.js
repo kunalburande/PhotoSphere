@@ -9,7 +9,7 @@ dotenv.config();
 const seedDatabase = async () => {
   try {
     // Connect to MongoDB
-    await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/photoportfolio', {
+    await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/photosphere', {
       useNewUrlParser: true,
       useUnifiedTopology: true,
     });

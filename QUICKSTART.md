@@ -170,7 +170,7 @@ npm install  # from root
 2. If using Atlas, verify IP whitelist includes your IP
 3. Test connection:
    ```bash
-   mongosh "mongodb+srv://user:pass@cluster.mongodb.net/photoportfolio"
+   mongosh "mongodb+srv://user:pass@cluster.mongodb.net/photosphere"
    ```
 
 ### Port already in use

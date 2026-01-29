@@ -8,7 +8,7 @@ const About = () => {
         
         <div className="prose prose-lg mx-auto">
           <p className="text-lg mb-6">
-            Welcome to PhotoPortfolio Pro, the premier platform for photographers to showcase their work and connect with clients.
+            Welcome to PhotoSphere, the premier platform for photographers to showcase their work and connect with clients.
           </p>
           
           <h2 className="text-2xl font-bold mt-8 mb-4">Our Mission</h2>
@@ -18,7 +18,7 @@ const About = () => {
           
           <h2 className="text-2xl font-bold mt-8 mb-4">For Photographers</h2>
           <p className="mb-6">
-            Whether you're a professional photographer looking to expand your online presence or an amateur wanting to share your work with the world, PhotoPortfolio Pro offers everything you need in one simple platform.
+            Whether you're a professional photographer looking to expand your online presence or an amateur wanting to share your work with the world, PhotoSphere offers everything you need in one simple platform.
           </p>
           
           <ul className="list-disc pl-6 mb-6 space-y-2">

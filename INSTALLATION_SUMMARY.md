@@ -105,7 +105,7 @@ c:\Users\krbur\OneDrive\Desktop\learn\
 
 ### Backend .env (Configured ✅)
 ```env
-MONGODB_URI=mongodb://localhost:27017/photoportfolio
+MONGODB_URI=mongodb://localhost:27017/photosphere
 JWT_SECRET=dev_secret_change_me_in_production_min_32_chars_needed
 PORT=5000
 CLIENT_URL=http://localhost:5173
@@ -254,7 +254,7 @@ TOTAL TIME: 35-60 minutes to full working app
 ✓ MongoDB username: photouser
 ✓ MongoDB password: [YOUR_PASSWORD]
 ✓ Cluster URL: cluster0.xxxxx.mongodb.net
-✓ Database name: photoportfolio
+✓ Database name: photosphere
 ```
 
 Store in a password manager or safe location!

@@ -15,7 +15,7 @@ const Footer = () => {
               <div className="w-10 h-10 bg-gold rounded-lg flex items-center justify-center">
                 <span className="text-ink font-bold">📷</span>
               </div>
-              <span className="text-2xl font-bold text-paper">PhotoPortfolio</span>
+              <span className="text-2xl font-bold text-paper">PhotoSphere</span>
             </div>
             <p className="text-muted text-sm leading-relaxed">
               Professional photography platform. Showcase your work, sell your art, and connect with clients worldwide.
@@ -142,8 +142,8 @@ const Footer = () => {
 
         {/* Bottom Footer */}
         <div className="flex flex-col md:flex-row justify-between items-center">
-          <p className="text-muted text-sm">
-            © {currentYear} PhotoPortfolio. All rights reserved.
+            <p className="text-muted text-sm">
+            © {currentYear} PhotoSphere. All rights reserved.
           </p>
           <div className="flex space-x-6 text-sm mt-4 md:mt-0">
             <a href="#" className="text-muted hover:text-gold transition">
